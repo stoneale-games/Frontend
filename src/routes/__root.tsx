@@ -15,7 +15,7 @@ export const Route = createRootRoute({
         <>
             {/* Your nav can stay here */}
             <Outlet />
-            <TanStackRouterDevtools />
+            {import.meta.env.DEV && <TanStackRouterDevtools />}
         </>
     ),
     errorComponent: RootErrorComponent, // ✅ Add this

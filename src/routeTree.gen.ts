@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WellnessRouteImport } from './routes/wellness'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAppWalletRouteImport } from './routes/_authenticated/app.wallet'
@@ -17,6 +18,11 @@ import { Route as AuthenticatedAppLobbyRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAppGameRulesRouteImport } from './routes/_authenticated/app.game.rules'
 import { Route as AuthenticatedAppGameGameIdRouteImport } from './routes/_authenticated/app.game.$gameId'
 
+const WellnessRoute = WellnessRouteImport.update({
+  id: '/wellness',
+  path: '/wellness',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -58,6 +64,7 @@ const AuthenticatedAppGameGameIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/wellness': typeof WellnessRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/app/lobby': typeof AuthenticatedAppLobbyRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/wellness': typeof WellnessRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/app/lobby': typeof AuthenticatedAppLobbyRoute
   '/app/settings': typeof AuthenticatedAppSettingsRoute
@@ -77,6 +85,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/wellness': typeof WellnessRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/app/lobby': typeof AuthenticatedAppLobbyRoute
   '/_authenticated/app/settings': typeof AuthenticatedAppSettingsRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/wellness'
     | '/app'
     | '/app/lobby'
     | '/app/settings'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/wellness'
     | '/app'
     | '/app/lobby'
     | '/app/settings'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/wellness'
     | '/_authenticated/app'
     | '/_authenticated/app/lobby'
     | '/_authenticated/app/settings'
@@ -116,11 +128,19 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WellnessRoute: typeof WellnessRoute
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wellness': {
+      id: '/wellness'
+      path: '/wellness'
+      fullPath: '/wellness'
+      preLoaderRoute: typeof WellnessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -194,6 +214,7 @@ const AuthenticatedAppRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WellnessRoute: WellnessRoute,
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
 }
 export const routeTree = rootRouteImport

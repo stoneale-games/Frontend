@@ -13,6 +13,8 @@ Thanks for helping build Stoneale on Stellar!
 
 ## Setup
 
+Use **Node 24** (npm 11). Older npm versions resolve peer dependencies differently, and `npm ci` fails on the lockfile.
+
 ```bash
 npm ci
 cp .env.example .env       # fill in the values
@@ -30,7 +32,16 @@ CI runs these checks, so run them locally first:
 
 ```bash
 npm run lint
+npm test         # vitest unit tests
 npm run build    # runs tsc type-checking and the vite build
+```
+
+## Testing the reward flow
+
+`/api/claim` has unit tests (`api/claim.test.ts`) and an opt-in end-to-end test against Stellar testnet. The end-to-end test needs a reporter key registered on the testnet contracts, so ask a maintainer:
+
+```bash
+E2E_REPORTER_SECRET=S... npx vitest run api/claim.testnet.test.ts
 ```
 
 ## Guidelines

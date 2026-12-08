@@ -32,6 +32,37 @@ We believe mental health care should be approachable and free of stigma. Stoneal
 | **Low fees, fast finality** | Micro-rewards for small habits only make sense when a transaction costs a fraction of a cent and settles in about 5 seconds. |
 | **Privacy by design** | Only achievement IDs go on-chain. Mood and journal data never do. |
 
+## 🌿 Daily wellness: live on Stellar testnet
+
+**Try it:** https://stoneale-bay.vercel.app/wellness. You only need [Freighter](https://freighter.app) on **Testnet**, no account.
+
+| Activity | What you do | Reward |
+|---|---|---|
+| 🌬 **Box breathing** | A guided 1-minute breathing session (4 cycles of inhale, hold, exhale, hold) | **5 STONE** + *First Breath* badge the first time |
+| 🙂 **Mood check-in** | Pick how you feel today and watch your 14-day mood chart and streak | **2 STONE** |
+| 🗓 **Calm Week** | Do any activity 7 days in a row | Soulbound *Calm Week* badge |
+
+Each activity pays once per day (UTC). **Your moods never leave your browser.** Only "checked in today" goes on-chain.
+
+### How a claim works
+
+```
+Browser                         /api/claim (Vercel function)            Stellar testnet
+───────                         ────────────────────────────            ───────────────
+finish activity
+sign "Stoneale wellness claim   verify SEP-53 signature (ed25519)
+ Activity / Date / Address" ──► check today's date, STONE trustline
+ in Freighter                   simulate → sign as reporter → send ──►  stone-rewards.award(player,
+                                                                           "breathe_20261205", 5 STONE)
+                                                                         └─ mints STONE (SAC) to player
+                                milestone? → wellness-badges.mint ───►  soulbound badge
+◄── { txHash, amount, badges }
+```
+
+- **Abuse limits are enforced on-chain.** The contract allows one claim per achievement id (`breathe_YYYYMMDD`) and has a per-player daily cap. A replayed claim returns `409 AlreadyClaimed`.
+- The reporter key signs only `award` and `mint`. It is **not** the contract admin, and the admin can rotate it with `set_reporter`.
+- Code: [`api/claim.ts`](api/claim.ts) (server), [`src/lib/wellness.ts`](src/lib/wellness.ts) (claim protocol), [`src/components/wellness/`](src/components/wellness) (UI).
+
 ## 🛠 Getting started
 
 ```bash
@@ -50,6 +81,7 @@ npm run dev
 | `VITE_STONE_ASSET_ISSUER` | Issuer account of the STONE asset |
 | `VITE_STONE_REWARDS_CONTRACT_ID` | `stone-rewards` Soroban contract ID |
 | `VITE_WELLNESS_BADGES_CONTRACT_ID` | `wellness-badges` Soroban contract ID |
+| `STELLAR_REPORTER_SECRET` | **Server-only** (Vercel env, never `VITE_`): reporter key that pays claims in `/api/claim` |
 
 Stellar code lives in:
 
@@ -61,7 +93,7 @@ Stellar code lives in:
 
 - [x] **Phase 1, Stellar foundations:** Freighter wallet connect, Stellar balances, STONE trustline, Soroban reward and badge contracts with CI.
 - [ ] **Phase 2, Stellar-native accounts:** ~~sign in with Freighter (SEP-53)~~ and ~~retire the EVM wallet flow~~ (done), then make the game server sign `award` calls automatically.
-- [ ] **Phase 3, wellness games and rewards:** breathing, mood check-in and journaling games that pay STONE, plus a badge gallery and profile.
+- [ ] **Phase 3, wellness games and rewards:** ~~breathing and mood check-in games that pay STONE~~ (live), journaling, badge gallery and profile.
 - [ ] **Phase 4, player-owned data:** opt-in, encrypted progress proofs that players can share selectively with therapists or programs.
 - [ ] **Phase 5, impact ledger and mainnet:** anonymised on-chain impact metrics, a security audit and mainnet launch.
 
