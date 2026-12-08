@@ -1,4 +1,4 @@
-import {createFileRoute, useNavigate} from '@tanstack/react-router'
+import {createFileRoute, Link, useNavigate} from '@tanstack/react-router'
 import lineCircle from "@/assets/vector.png";
 import {PlayCard} from "@/components/pages/home/PlayCard";
 import poker from "@/assets/poker.png";
@@ -21,7 +21,13 @@ function Index() {
 
 
        <>
-           <nav className="flex justify-end w-full absolute z-50">
+           <nav className="flex justify-between items-start w-full absolute z-50">
+               <Link
+                   to="/wellness"
+                   className="m-5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-emerald-700"
+               >
+                   🌿 Daily wellness: earn STONE
+               </Link>
 
                {/* <ExampleConnectButton/>*/}
 
